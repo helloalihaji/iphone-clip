@@ -246,8 +246,8 @@ The token can be sent as an `X-Clip-Token` header or a `?token=` query parameter
 | Method | Path | Auth | Description |
 | --- | --- | --- | --- |
 | `GET` | `/` or `/index.html` | token, `clip_token` cookie, or direct Mac loopback | Web UI. Sets the `clip_token` cookie. |
-| `GET` | `/qr.png` | token, cookie, or loopback | QR code image. |
-| `GET` | `/Mac-Clipboard.shortcut`, `/Mac-Clipboard-SSH.shortcut` | token, cookie, or loopback | Download the signed Shortcut (the file must exist). |
+| `GET` | `/qr.png` | token, cookie, or loopback | QR code image (`404` if not generated yet). |
+| `GET` | `/Mac-Clipboard.shortcut`, `/Mac-Clipboard-SSH.shortcut` | token, cookie, or loopback | Download the signed Shortcut. Returns `404` if it has not been generated yet. |
 | `GET` | `/mac-clip` | token only | Returns the Mac's text clipboard. |
 | `POST` | `/clip` | token only | Body = data to copy. Optional `?filename=` or `Content-Disposition` filename, and `Content-Type`. Supports chunked uploads. Returns `{"ok": bool, "summary": "..."}`. |
 

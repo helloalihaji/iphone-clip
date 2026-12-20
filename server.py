@@ -246,7 +246,12 @@ class ClipHandler(http.server.BaseHTTPRequestHandler):
         elif path == "/qr.png":
             if not self._authorize(parsed, allow_cookie=True, allow_mac_loopback=True):
                 return
-            data = (BASE_DIR / "qr.png").read_bytes()
+            qr_file = BASE_DIR / "qr.png"
+            if not qr_file.is_file():
+                self.send_response(404)
+                self.end_headers()
+                return
+            data = qr_file.read_bytes()
             self.send_response(200)
             self.send_header("Content-Type", "image/png")
             self.send_header("Cache-Control", "no-store")
@@ -257,7 +262,12 @@ class ClipHandler(http.server.BaseHTTPRequestHandler):
             if not self._authorize(parsed, allow_cookie=True, allow_mac_loopback=True):
                 return
             fname = path.lstrip("/")
-            data = (BASE_DIR / fname).read_bytes()
+            shortcut_file = BASE_DIR / fname
+            if not shortcut_file.is_file():
+                self.send_response(404)
+                self.end_headers()
+                return
+            data = shortcut_file.read_bytes()
             self.send_response(200)
             self.send_header("Content-Type", "application/x-shortcut")
             self.send_header("Cache-Control", "no-store")
